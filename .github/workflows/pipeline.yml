@@ -1,0 +1,67 @@
+name: regqa-pipeline
+
+on:
+  schedule:
+    - cron: "37 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: regqa
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Offline tests
+        run: python -m pytest -q
+
+      - name: Collect and verify
+        run: python -m regqa run
+
+      - name: Release if due
+        run: python -m regqa release
+
+      - name: Install Gumroad CLI
+        if: ${{ hashFiles('release/LATEST.json') != '' }}
+        run: curl -fsSL https://gumroad.com/install-cli.sh | bash
+
+      - name: Publish to Gumroad
+        if: ${{ hashFiles('release/LATEST.json') != '' }}
+        env:
+          GUMROAD_ACCESS_TOKEN: ${{ secrets.GUMROAD_ACCESS_TOKEN }}
+          GUMROAD_PRODUCT_ID: ${{ secrets.GUMROAD_PRODUCT_ID }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          export PATH="$HOME/.local/bin:$HOME/bin:/usr/local/bin:$PATH"
+          python -m regqa publish
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('release/LATEST.json') != '' }}
+        with:
+          name: dataset-release
+          path: release/*.zip
+          retention-days: 30
+
+      - name: Commit state and data
+        if: always()
+        run: |
+          git config user.name "regqa-bot"
+          git config user.email "regqa-bot@users.noreply.github.com"
+          git add data state
+          git commit -m "regqa ${{ github.run_id }}" || echo "nothing to commit"
+          git pull --rebase -X ours || true
+          git push

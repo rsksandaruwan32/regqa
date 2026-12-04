@@ -1,0 +1,78 @@
+{
+  "source": {
+    "types": [
+      "RULE",
+      "PRORULE",
+      "NOTICE"
+    ],
+    "initial_lookback_days": 45,
+    "per_run_max_docs": 150,
+    "min_text_chars": 400,
+    "exploration_floor": 0.15,
+    "drift_min_docs": 10
+  },
+  "http": {
+    "min_interval_s": 0.6,
+    "max_retries": 5,
+    "timeout_s": 40
+  },
+  "quality": {
+    "min_pass_rate": 0.5,
+    "min_task_records": 30,
+    "max_context_chars": 1500,
+    "exclude_phrases": [
+      "copyrighted material",
+      "used with permission",
+      "reprinted with permission",
+      "reproduced with permission"
+    ]
+  },
+  "splits": {
+    "train": 90,
+    "dev": 5,
+    "test": 5
+  },
+  "release": {
+    "min_new_records": 500,
+    "max_days_between": 30,
+    "sample_size": 200
+  },
+  "pricing": {
+    "currency": "usd",
+    "base_cents": 4900,
+    "per_1k_records_cents": 900,
+    "cap_cents": 49900
+  },
+  "product": {
+    "name": "RegQA: verified US federal rulemaking Q&A dataset",
+    "tags": [
+      "dataset",
+      "legal",
+      "compliance",
+      "llm",
+      "regulation"
+    ]
+  },
+  "multihop": {
+    "enabled": true,
+    "max_pairs_per_group": 3,
+    "min_earlier": 2,
+    "distractors": 2
+  },
+  "slices": {
+    "enabled": true,
+    "by": "agency",
+    "max_slices": 8,
+    "min_records": 300,
+    "price_factor": 0.6
+  },
+  "sample_product": {
+    "enabled": true,
+    "price_cents": 0
+  },
+  "hf": {
+    "repo_id": "",
+    "license": "other",
+    "license_name": "regqa-sample-terms"
+  }
+}
