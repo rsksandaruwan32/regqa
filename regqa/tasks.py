@@ -177,5 +177,5 @@ def index_entries(doc, text, width=500):
         ctx, _ = locate(text, [cfr_pat(t, p)], width)
         if ctx:
             out.append({"t": t, "p": p, "doc": doc["document_number"], "date": doc.get("publication_date"),
-                        "title": doc.get("title") or "", "url": doc.get("html_url"), "snippet": redact(ctx)[0]})
+                        "title": doc.get("title") or "", "url": doc.get("html_url"), "snippet": redact(_snap(ctx))[0]})
     return out
