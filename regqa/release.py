@@ -229,6 +229,12 @@ python evaluate.py test.jsonl predictions.jsonl reports exact match and token F1
 ## Limits
 Not legal advice. English only. Not a substitute for the official Federal Register.
 
+## Additional limits
+Contexts are excerpts around the matched passage and may begin or end mid-word or mid-sentence.
+For documents issued by several agencies, agency questions have one reference answer.
+Absent means no explicit calendar date was found by pattern matching; relative dates such as 30 days after publication may not be detected.
+Source text artifacts such as bracketed character codes are kept as published.
+
 ## Integrity
 SHA-256 of each file is in manifest.json.
 """

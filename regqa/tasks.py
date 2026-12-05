@@ -108,6 +108,18 @@ def split_of(doc_number, splits):
     return "train"
 
 
+def _snap(ctx):
+    if ctx and ctx[0].islower():
+        i = ctx.find(" ")
+        if i != -1:
+            ctx = ctx[i + 1:]
+    if ctx and ctx[-1].isalnum():
+        i = ctx.rfind(" ")
+        if i != -1:
+            ctx = ctx[:i]
+    return ctx
+
+
 def _absent_ctx(text, width):
     m = DATES_HDR.search(text)
     s = m.start() if m else 0
@@ -128,12 +140,12 @@ def build(doc, text, cfg, now_iso, stats):
             continue
         if spec.get("absent"):
             ctx, matched, method = _absent_ctx(text, width), "(absence verified by pattern check)", "absence_checked_by_pattern"
-            ctx, nred = redact(ctx)
+            ctx, nred = redact(_snap(ctx))
         else:
             ctx, _ = locate(text, spec["pats"], width, spec.get("anchor"))
             if not ctx:
                 continue
-            ctx, nred = redact(ctx)
+            ctx, nred = redact(_snap(ctx))
             hit = next((m for p in spec["pats"] if (m := p.search(ctx))), None)
             if not hit:
                 continue
