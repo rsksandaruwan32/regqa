@@ -28,9 +28,9 @@
     ]
   },
   "splits": {
-    "train": 90,
-    "dev": 5,
-    "test": 5
+    "train": 80,
+    "dev": 10,
+    "test": 10
   },
   "release": {
     "min_new_records": 500,

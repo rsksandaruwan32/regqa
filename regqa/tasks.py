@@ -14,6 +14,16 @@ COM = re.compile(r"comment", re.I)
 DATES_HDR = re.compile(r"DATES?:", re.I)
 
 
+SENT_END = re.compile(r"(?<!\b[A-Z]\.)(?<!\bNo\.)(?<!\bInc\.)(?<!\bCo\.)(?<!\bCorp\.)(?<!\bSt\.)(?<=[.!?])\s+(?=[A-Z(])")
+
+
+def first_sentence(text, limit=500):
+    text = re.sub(r"\s+", " ", text or "").strip()
+    m = SENT_END.search(text)
+    s = text[: m.start()] if m else text
+    return s if 40 <= len(s) <= limit else None
+
+
 def task(name, needs=(), absent=()):
     def deco(fn):
         REGISTRY[name] = (fn, tuple(needs), tuple(absent))
@@ -55,7 +65,7 @@ def _agency(doc, ref, text):
     names = [a.get("name") or a.get("raw_name") for a in doc["agencies"]]
     hit = [n for n in names if n and n.lower() in text.lower()]
     if hit:
-        return dict(q=f"Which agency issued {ref}?", a="; ".join(hit), pats=literal(hit[0]))
+        return dict(q=f"Which agency or agencies are listed as issuing {ref}?", a="; ".join(hit), pats=literal(hit[0]))
 
 
 @task("action_line", ["action"])
@@ -67,8 +77,8 @@ def _action(doc, ref, text):
 
 @task("purpose_summary", ["abstract"])
 def _purpose(doc, ref, text):
-    ab = re.sub(r"\s+", " ", doc["abstract"]).strip()
-    if len(ab) > 80:
+    ab = first_sentence(doc["abstract"])
+    if ab:
         return dict(q=f"Summarize the stated purpose of {ref}.", a=ab, pats=literal(ab[:60]))
 
 

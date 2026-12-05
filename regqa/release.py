@@ -1,6 +1,6 @@
 import collections, datetime, hashlib, html, json, pathlib, re, shutil, zipfile
 
-from .tasks import split_of
+from .tasks import first_sentence, split_of
 
 DATE_STATUS = {"effective_date": ("in_effect", "upcoming"), "comment_deadline": ("closed", "open")}
 
@@ -10,7 +10,8 @@ def eligible_tasks(cfg, stats):
     for name, s in stats.items():
         if name.startswith("_") or not s["attempted"]:
             continue
-        if s["passed"] >= q["min_task_records"] and s["passed"] / s["attempted"] >= q["min_pass_rate"]:
+        rate_ok = name.endswith("_absent") or s["passed"] / s["attempted"] >= q["min_pass_rate"]
+        if s["passed"] >= q["min_task_records"] and rate_ok:
             ok.append(name)
     return ok
 
@@ -55,7 +56,16 @@ def collect(cfg, store, now):
     state = store.state
     ok = set(eligible_tasks(cfg, state.get("stats", {})))
     sup = state.get("superseded", {})
-    base = [r for r in store.records() if r["task"] in ok]
+    base = []
+    for r in store.records():
+        if r["task"] not in ok:
+            continue
+        if r["task"] == "purpose_summary":
+            short = first_sentence(r["output"])
+            if not short:
+                continue
+            r = dict(r, output=short)
+        base.append(r)
     kept = [r for r in base if r["source"]["document_number"] not in sup]
     mh = multihop(cfg, store, sup, now.isoformat() + "Z")
     if len(mh) < cfg["quality"]["min_task_records"]:
