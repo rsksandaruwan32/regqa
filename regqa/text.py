@@ -2,7 +2,7 @@ import datetime, html, re
 
 _TAG = re.compile(r"<[^>]+>")
 EMAIL = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}")
-PHONE = re.compile(r"(?<!\d)(?:\+?1[\s.\-]?)?\(?\d{3}\)?[\s.\-]\d{3}[\s.\-]\d{4}(?!\d)")
+PHONE = re.compile(r"(?<!\d)(?:\+?1[\s.\-]?)?\(?\d{3}\)?[\s.\-]{1,2}\d{3}[\s.\-]{1,2}\d{4}(?!\d)")
 
 
 _CTRL = re.compile(r"[\x00-\x08\x0b-\x1f\x7f]")

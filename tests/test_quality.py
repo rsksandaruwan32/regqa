@@ -22,3 +22,8 @@ def test_absent_tasks_skip_pass_rate():
              "agency": {"attempted": 400, "passed": 44}}
     assert eligible_tasks(cfg, stats) == ["effective_date_absent"]
     
+
+def test_phone_with_extra_space_is_redacted():
+    from regqa.text import redact
+    out, n = redact("Call 202-622- 2480 or 202-622-2480 today")
+    assert "2480" not in out and n == 2

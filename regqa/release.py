@@ -1,6 +1,7 @@
 import collections, datetime, hashlib, html, json, pathlib, re, shutil, zipfile
 
 from .tasks import first_sentence, split_of
+from .text import redact
 
 DATE_STATUS = {"effective_date": ("in_effect", "upcoming"), "comment_deadline": ("closed", "open")}
 
@@ -70,7 +71,9 @@ def collect(cfg, store, now):
     mh = multihop(cfg, store, sup, now.isoformat() + "Z")
     if len(mh) < cfg["quality"]["min_task_records"]:
         mh = []
-    return kept + mh, len(base) - len(kept)
+    rows = kept + mh
+    rows = [dict(r, context=redact(r['context'])[0]) if r.get('context') else r for r in rows]
+    return rows, len(base) - len(kept)
 
 
 def decide(cfg, n_records, state, now):
