@@ -66,7 +66,8 @@ def test_end_to_end(tmp_path, monkeypatch):
     rel = release.build(cfg, Store("."), now, out_root="release")
     assert rel["released"] and pathlib.Path(rel["zip"]).exists()
     man = json.loads(next(pathlib.Path("release").glob("regqa-*/manifest.json")).read_text(encoding="utf-8"))
-    assert "prior_amendment_multihop" in man["by_task"] and man["unanswerable_records"] > 0
+    assert "prior_amendment_multihop" in man["by_task"], (man["by_task"], list(Store(".").index()))
+    assert man["unanswerable_records"] > 0, man
     latest = json.loads(pathlib.Path("release/LATEST.json").read_text(encoding="utf-8"))
     roles = [p["role"] for p in latest["products"]]
     assert roles[0] == "full" and "slice" in roles and roles[-1] == "sample"
