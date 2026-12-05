@@ -6,7 +6,7 @@
       "NOTICE"
     ],
     "initial_lookback_days": 45,
-    "per_run_max_docs": 150,
+    "per_run_max_docs": 450,
     "min_text_chars": 400,
     "exploration_floor": 0.15,
     "drift_min_docs": 10
