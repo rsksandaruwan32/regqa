@@ -1,74 +1,75 @@
 {
  "stats": {
   "effective_date": {
-   "attempted": 298,
-   "passed": 287
+   "attempted": 312,
+   "passed": 300
   },
   "docket_id": {
-   "attempted": 814,
-   "passed": 812
+   "attempted": 908,
+   "passed": 906
   },
   "cfr_part": {
-   "attempted": 501,
-   "passed": 497
+   "attempted": 516,
+   "passed": 512
   },
   "agency": {
-   "attempted": 1111,
-   "passed": 955
+   "attempted": 1240,
+   "passed": 1068
   },
   "action_line": {
-   "attempted": 884,
-   "passed": 883
+   "attempted": 966,
+   "passed": 965
   },
   "purpose_summary": {
-   "attempted": 895,
-   "passed": 835
+   "attempted": 974,
+   "passed": 908
   },
   "comment_deadline_absent": {
-   "attempted": 678,
-   "passed": 177
+   "attempted": 779,
+   "passed": 181
   },
   "effective_date_absent": {
-   "attempted": 813,
-   "passed": 524
+   "attempted": 928,
+   "passed": 624
   },
   "comment_deadline": {
-   "attempted": 433,
-   "passed": 425
+   "attempted": 461,
+   "passed": 453
   },
   "_excluded_docs": 28
  },
  "type_stats": {
   "RULE": {
-   "docs": 303,
-   "records": 1781
+   "docs": 311,
+   "records": 1827
   },
   "PRORULE": {
-   "docs": 221,
-   "records": 1220
+   "docs": 228,
+   "records": 1259
   },
   "NOTICE": {
-   "docs": 615,
-   "records": 2391
+   "docs": 729,
+   "records": 2828
   }
  },
  "cursors": {
-  "RULE": "2026-12-07",
-  "PRORULE": "2026-12-07",
-  "NOTICE": "2026-10-30"
+  "RULE": "2026-12-08",
+  "PRORULE": "2026-12-08",
+  "NOTICE": "2026-11-02"
  },
  "superseded": {
   "2026-20360": "C1-2026-20360",
   "2026-21030": "C1-2026-21030",
   "2026-22307": "C1-2026-22307",
   "2026-14614": "C1-2026-14614",
-  "2026-20311": "C1-2026-20311"
+  "2026-20311": "C1-2026-20311",
+  "2026-23530": "C1-2026-23530"
  },
- "last_run": "2026-12-07T20:07:34.687840Z",
+ "last_run": "2026-12-08T18:58:18.754372Z",
  "gumroad": {},
  "last_release": {
-  "version": "2026.12.05",
-  "date": "2026-12-05",
-  "records": 5218
+  "version": "2026.12.08",
+  "date": "2026-12-08",
+  "records": 6173
  }
 }
