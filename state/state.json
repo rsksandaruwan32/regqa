@@ -1,61 +1,61 @@
 {
  "stats": {
   "effective_date": {
-   "attempted": 333,
-   "passed": 321
+   "attempted": 354,
+   "passed": 340
   },
   "docket_id": {
-   "attempted": 1006,
-   "passed": 1004
+   "attempted": 1110,
+   "passed": 1108
   },
   "cfr_part": {
-   "attempted": 539,
-   "passed": 535
+   "attempted": 567,
+   "passed": 563
   },
   "agency": {
-   "attempted": 1377,
-   "passed": 1193
+   "attempted": 1518,
+   "passed": 1314
   },
   "action_line": {
-   "attempted": 1062,
-   "passed": 1060
+   "attempted": 1146,
+   "passed": 1144
   },
   "purpose_summary": {
-   "attempted": 1072,
-   "passed": 1001
+   "attempted": 1169,
+   "passed": 1091
   },
   "comment_deadline_absent": {
-   "attempted": 877,
-   "passed": 193
+   "attempted": 978,
+   "passed": 208
   },
   "effective_date_absent": {
-   "attempted": 1044,
-   "passed": 723
+   "attempted": 1164,
+   "passed": 829
   },
   "comment_deadline": {
-   "attempted": 500,
-   "passed": 491
+   "attempted": 540,
+   "passed": 530
   },
-  "_excluded_docs": 30
+  "_excluded_docs": 31
  },
  "type_stats": {
   "RULE": {
-   "docs": 328,
-   "records": 1928
+   "docs": 345,
+   "records": 2037
   },
   "PRORULE": {
-   "docs": 236,
-   "records": 1305
+   "docs": 247,
+   "records": 1370
   },
   "NOTICE": {
-   "docs": 843,
-   "records": 3281
+   "docs": 957,
+   "records": 3713
   }
  },
  "cursors": {
-  "RULE": "2026-12-09",
-  "PRORULE": "2026-12-09",
-  "NOTICE": "2026-11-03"
+  "RULE": "2026-12-10",
+  "PRORULE": "2026-12-10",
+  "NOTICE": "2026-11-05"
  },
  "superseded": {
   "2026-20360": "C1-2026-20360",
@@ -63,13 +63,14 @@
   "2026-22307": "C1-2026-22307",
   "2026-14614": "C1-2026-14614",
   "2026-20311": "C1-2026-20311",
-  "2026-23530": "C1-2026-23530"
+  "2026-23530": "C1-2026-23530",
+  "2026-20310": "C1-2026-20310"
  },
- "last_run": "2026-12-09T21:35:37.756217Z",
+ "last_run": "2026-12-10T23:25:25.181330Z",
  "gumroad": {},
  "last_release": {
-  "version": "2026.12.09",
-  "date": "2026-12-09",
-  "records": 6773
+  "version": "2026.12.10",
+  "date": "2026-12-10",
+  "records": 7381
  }
 }
