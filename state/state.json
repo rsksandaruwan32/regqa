@@ -1,61 +1,61 @@
 {
  "stats": {
   "effective_date": {
-   "attempted": 581,
-   "passed": 552
+   "attempted": 587,
+   "passed": 558
   },
   "docket_id": {
-   "attempted": 2905,
-   "passed": 2894
+   "attempted": 2997,
+   "passed": 2986
   },
   "cfr_part": {
-   "attempted": 813,
-   "passed": 797
+   "attempted": 820,
+   "passed": 804
   },
   "agency": {
-   "attempted": 4022,
-   "passed": 3451
+   "attempted": 4144,
+   "passed": 3555
   },
   "action_line": {
-   "attempted": 2765,
-   "passed": 2744
+   "attempted": 2856,
+   "passed": 2835
   },
   "purpose_summary": {
-   "attempted": 2899,
-   "passed": 2700
+   "attempted": 2997,
+   "passed": 2791
   },
   "comment_deadline_absent": {
-   "attempted": 2700,
-   "passed": 296
+   "attempted": 2778,
+   "passed": 301
   },
   "effective_date_absent": {
-   "attempted": 3441,
-   "passed": 2769
+   "attempted": 3557,
+   "passed": 2872
   },
   "comment_deadline": {
-   "attempted": 1322,
-   "passed": 1288
+   "attempted": 1366,
+   "passed": 1331
   },
-  "_excluded_docs": 63
+  "_excluded_docs": 64
  },
  "type_stats": {
   "RULE": {
-   "docs": 503,
-   "records": 2933
+   "docs": 508,
+   "records": 2965
   },
   "PRORULE": {
-   "docs": 348,
-   "records": 1892
+   "docs": 350,
+   "records": 1903
   },
   "NOTICE": {
-   "docs": 3234,
-   "records": 12645
+   "docs": 3350,
+   "records": 13143
   }
  },
  "cursors": {
-  "RULE": "2026-12-30",
-  "PRORULE": "2026-12-30",
-  "NOTICE": "2026-12-15"
+  "RULE": "2026-12-31",
+  "PRORULE": "2026-12-31",
+  "NOTICE": "2026-12-17"
  },
  "superseded": {
   "2026-20360": "C1-2026-20360",
@@ -72,11 +72,11 @@
   "2026-23555": "C1-2026-23555",
   "2026-24246": "C1-2026-24246"
  },
- "last_run": "2026-12-30T14:39:57.304905Z",
+ "last_run": "2026-12-31T14:50:57.309177Z",
  "gumroad": {},
  "last_release": {
-  "version": "2026.12.30",
-  "date": "2026-12-30",
-  "records": 17747
+  "version": "2026.12.31",
+  "date": "2026-12-31",
+  "records": 18288
  }
 }
