@@ -1,61 +1,61 @@
 {
  "stats": {
   "effective_date": {
-   "attempted": 587,
-   "passed": 558
+   "attempted": 596,
+   "passed": 565
   },
   "docket_id": {
-   "attempted": 2997,
-   "passed": 2986
+   "attempted": 3090,
+   "passed": 3079
   },
   "cfr_part": {
-   "attempted": 820,
-   "passed": 804
+   "attempted": 828,
+   "passed": 812
   },
   "agency": {
-   "attempted": 4144,
-   "passed": 3555
+   "attempted": 4263,
+   "passed": 3656
   },
   "action_line": {
-   "attempted": 2856,
-   "passed": 2835
+   "attempted": 2933,
+   "passed": 2911
   },
   "purpose_summary": {
-   "attempted": 2997,
-   "passed": 2791
-  },
-  "comment_deadline_absent": {
-   "attempted": 2778,
-   "passed": 301
-  },
-  "effective_date_absent": {
-   "attempted": 3557,
+   "attempted": 3083,
    "passed": 2872
   },
-  "comment_deadline": {
-   "attempted": 1366,
-   "passed": 1331
+  "comment_deadline_absent": {
+   "attempted": 2857,
+   "passed": 303
   },
-  "_excluded_docs": 64
+  "effective_date_absent": {
+   "attempted": 3667,
+   "passed": 2967
+  },
+  "comment_deadline": {
+   "attempted": 1406,
+   "passed": 1371
+  },
+  "_excluded_docs": 69
  },
  "type_stats": {
   "RULE": {
-   "docs": 508,
-   "records": 2965
+   "docs": 512,
+   "records": 2991
   },
   "PRORULE": {
-   "docs": 350,
-   "records": 1903
+   "docs": 354,
+   "records": 1926
   },
   "NOTICE": {
-   "docs": 3350,
-   "records": 13143
+   "docs": 3466,
+   "records": 13597
   }
  },
  "cursors": {
-  "RULE": "2026-12-31",
-  "PRORULE": "2026-12-31",
-  "NOTICE": "2026-12-17"
+  "RULE": "2027-01-04",
+  "PRORULE": "2027-01-04",
+  "NOTICE": "2026-12-18"
  },
  "superseded": {
   "2026-20360": "C1-2026-20360",
@@ -72,11 +72,11 @@
   "2026-23555": "C1-2026-23555",
   "2026-24246": "C1-2026-24246"
  },
- "last_run": "2026-12-31T14:50:57.309177Z",
+ "last_run": "2027-01-01T15:17:46.825761Z",
  "gumroad": {},
  "last_release": {
-  "version": "2026.12.31",
-  "date": "2026-12-31",
-  "records": 18288
+  "version": "2027.01.01",
+  "date": "2027-01-01",
+  "records": 18790
  }
 }
